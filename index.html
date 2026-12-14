@@ -39,7 +39,7 @@ function start(){if(!snake)init();if(run)return;run=true;$('msg').textContent='�
 function pause(){run=false;clearInterval(timer);$('msg').textContent='गेम रुका हुआ है।'}
 function reset(){pause();init();$('msg').textContent='नया गेम तैयार है!'}
 function turn(a,b){if(a===-dir.x&&b===-dir.y)return;dir={x:a,y:b}}
-function power(p){let cost=p==='shield'?10:p==='slow'?8:12;if(coins<cost){$('msg').textContent='पर्याप्त कॉइन्स नहीं हैं!';return}coins-=cost;if(p==='shield')shield=1;if(p==='double'){double=1;setTimeout(()=>double=0,12000)}if(p==='slow'){slow=1;clearInterval(timer);if(run)timer=setInterval(tick,190);setTimeout(()=>{slow=0;clearInterval(timer);if(run)timer=setInterval(tick,125)},10000)}localStorage.dsCoins=coins;hud()}
+function power(p){let cost=p==='shield'?10:p==='slow'?8:12;if(coins<cost){$('msg').textContent='Not enough coins!';return}coins-=cost;if(p==='shield')shield=1;if(p==='double'){double=1;setTimeout(()=>double=0,12000)}if(p==='slow'){slow=1;clearInterval(timer);if(run)timer=setInterval(tick,190);setTimeout(()=>{slow=0;clearInterval(timer);if(run)timer=setInterval(tick,125)},10000)}localStorage.dsCoins=coins;hud()}
 function skin(col,cost){if(coins<cost){$('msg').textContent='इस स्किन के लिए और कॉइन्स चाहिए।';return}coins-=cost;color=col;localStorage.dsCoins=coins;hud();draw()}
 document.addEventListener('keydown',e=>{let m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};if(m[e.key])turn(...m[e.key])});
 let sx=0,sy=0;c.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});c.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>Math.abs(dy))turn(dx>0?1:-1,0);else turn(0,dy>0?1:-1)},{passive:true});
